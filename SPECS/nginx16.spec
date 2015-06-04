@@ -9,7 +9,7 @@
 Summary:       Package that installs %scl
 Name:          %scl_name
 Version:       1.2
-Release:       1%{?dist}
+Release:       2%{?dist}
 License:       GPLv2+
 Group: Applications/File
 Source0: README
@@ -116,6 +116,8 @@ selinuxenabled && load_policy || :
 %defattr(-,root,root)
 %doc README LICENSE
 %scl_files
+%dir %{_mandir}/man7
+%dir %{_mandir}/man8
 %{_mandir}/man7/%{scl_name}.*
 
 %dir %{_localstatedir}/run
@@ -129,6 +131,10 @@ selinuxenabled && load_policy || :
 %{_root_sysconfdir}/rpm/macros.%{scl_name_base}-scldevel
 
 %changelog
+* Tue Jan 06 2015 Jan Kaluza <jkaluza@redhat.com> - 1.2-2
+- fix incorrectly defined rhel macro in README (#1152494)
+- own the man7 and ma8 directories to remove them weh uninstalling (#1040470)
+
 * Tue Jun 24 2014 Jan Kaluza <jkaluza@redhat.com> - 1.2-1
 - rename to nginx16
 
